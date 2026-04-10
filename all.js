@@ -289,8 +289,8 @@ function renderMealsGrid() {
     }
 
     msg.classList.add('hidden');
-    window._currentMealsList = todayAvailableMenu; 
-    
+    window._currentMealsList = todayAvailableMenu;
+
     // 將餐點按餐廳分類
     const restMap = {};
     todayAvailableMenu.forEach((meal, idx) => {
@@ -298,24 +298,24 @@ function renderMealsGrid() {
         // 保留原始的 idx 以讓 submitOrder 能精準對應
         restMap[meal.restaurant].push({ ...meal, originalIndex: idx });
     });
-    
+
     // 生成外層分組
     for (const [restName, meals] of Object.entries(restMap)) {
         const groupDiv = document.createElement('div');
         groupDiv.className = 'restaurant-group';
-        
+
         let htmlStr = `<h3 class="restaurant-subheader">🍽️ ${restName}</h3>`;
-        
+
         const desc = state.restaurantMeta[restName];
         if (desc) {
             htmlStr += `<div class="restaurant-desc">${desc.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>`;
         }
-        
+
         htmlStr += `<div class="grid-container"></div>`;
         groupDiv.innerHTML = htmlStr;
-        
+
         const grid = groupDiv.querySelector('.grid-container');
-        
+
         meals.forEach(meal => {
             const idx = meal.originalIndex;
             const inputId = `meal-note-${idx}`;
@@ -334,7 +334,7 @@ function renderMealsGrid() {
             `;
             grid.appendChild(card);
         });
-        
+
         container.appendChild(groupDiv);
     }
 }
@@ -386,7 +386,7 @@ window.addToCart = function (idx, inputId) {
 
     state.cart.push({ ...meal, note });
     if (inputEl) inputEl.value = ''; // 清空本卡片原本的輸入框
-    
+
     // 更新購物車顯示
     renderCart();
 };
@@ -453,7 +453,7 @@ document.getElementById('confirm-cart-btn')?.addEventListener('click', async () 
         });
 
         alert(`✅ 點餐成功！ 已為您建立 ${state.cart.length} 筆點餐資料。`);
-        
+
         // 送單後清空購物車
         state.cart = [];
         renderCart();
@@ -571,7 +571,7 @@ document.getElementById('refresh-orders-btn')?.addEventListener('click', async (
     try {
         state.ordersData = await fetchSheetData(CONFIG.RANGES.ORDERS);
         renderOrdersTable();
-    } catch(e) {
+    } catch (e) {
         alert('❌ 重新整理失敗：' + e.message);
     } finally {
         showLoading(false);
